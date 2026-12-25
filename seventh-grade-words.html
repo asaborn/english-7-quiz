@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seventh Grade words</title>
+<meta name="claude:search" content="An English vocabulary practice game for the 38 words from the story Seventh Grade. You match each word to its meaning, then choose the missing word in sentences that change every round. You get a score, practice the words you missed, and a bouquet of 38 flowers blooms as you learn. Yellow page with illustrated flowers. Also called a vocabulary quiz, matching game, word bank or Quizlet-style practice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;700&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffd23f;--shade:#f3b91f;--ink:#2a0f36;--mut:#573f5e;--card:#fff;--line:#e6d8ea;--btn:#2a0f36;--btnk:#fff;--ok:#0b6b4b;--okbg:#d6f3e1;--no:#b5172f;--nobg:#ffdfe0;--dot:rgba(42,15,54,.2);--bar:#2a0f36;--ring:#d81e5b;--pop:#2a0f36;--popk:#fff;--leaf:#0b6b4b;--leaf3:#128259;--leaf2:#6cc282}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2a1038;--shade:#1b0826;--ink:#fff5d6;--mut:#dcc8e4;--card:#42224f;--line:#64416f;--btn:#ffd23f;--btnk:#2a1038;--ok:#8be8b1;--okbg:#16523a;--no:#ffb0b0;--nobg:#6d1c33;--dot:rgba(255,245,214,.22);--bar:#12041a;--ring:#ff8fb3;--pop:#ffd23f;--popk:#2a1038}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2a1038;--shade:#1b0826;--ink:#fff5d6;--mut:#dcc8e4;--card:#42224f;--line:#64416f;--btn:#ffd23f;--btnk:#2a1038;--ok:#8be8b1;--okbg:#16523a;--no:#ffb0b0;--nobg:#6d1c33;--dot:rgba(255,245,214,.22);--bar:#12041a;--ring:#ff8fb3;--pop:#ffd23f;--popk:#2a1038}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Cabin,"Gill Sans","Trebuchet MS",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,.big{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0}
+p{margin:0}
+button{font:700 17px/1.2 Cabin,"Gill Sans","Trebuchet MS",sans-serif;color:var(--ink);background:var(--card);min-height:48px;border:0;border-radius:14px;padding:9px 14px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+button:disabled{cursor:default}
+.go{background:var(--btn);color:var(--btnk)}
+.alt{background:none;box-shadow:inset 0 0 0 2px currentColor}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home{max-width:1160px;margin:auto;padding:22px max(16px,4vw) 48px;display:grid;gap:22px}
+.hero{display:grid;gap:10px 24px;grid-template-areas:"a" "b" "c"}
+.a{grid-area:a}.c{grid-area:c}
+h1{font-size:clamp(38px,10vw,52px)}
+.a p{margin-top:8px;max-width:34em}
+#bq{grid-area:b;display:block;width:100%;height:min(50vh,400px);overflow:visible}
+#bq .pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.2)}}
+.c h2{font-size:25px}
+.c p{color:var(--mut);margin:4px 0 12px}
+@media(min-width:600px) and (max-width:899px){.hero{grid-template:"a b" auto "c b" 1fr/1fr 1fr}}
+@media(min-width:900px){#home{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:start}.hero{position:sticky;top:22px}}
+</style>
+<main id="home">
+  <header class="hero">
+    <div class="a">
+      <h1>Seventh Grade words</h1>
+      <p>Match each word to its meaning, then complete the sentences.</p>
+    </div>
+    <svg id="bq" viewBox="0 -14 400 452" role="img" aria-label="A bouquet with one flower for each word"></svg>
+    <div class="c">
+      <h2 id="count"></h2>
+      <p>Each flower is a word. Get the word right in both parts and its flower blooms.</p>
+      <button class="alt" id="list" data-a="list">See all the words and meanings</button>
+    </div>
+  </header>
+
+  <style>
+  #sets{display:grid;gap:12px}
+  .set{background:var(--card);border-radius:22px;padding:16px;display:grid;grid-template-columns:46px 1fr;gap:4px 12px;align-items:center}
+  .set>svg{width:46px;height:46px;overflow:visible}
+  .set h2{font-size:25px}
+  .set h2 small{font:500 15px Cabin,"Gill Sans",sans-serif;color:var(--mut);margin-inline-start:6px;white-space:nowrap}
+  .set p{grid-column:1/-1;color:var(--mut);font-size:15.5px;line-height:1.35;margin:2px 0 8px}
+  .two{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .two small{display:block;font-weight:500;font-size:14px;margin-top:2px}
+  .dark{background:var(--pop);color:var(--popk)}
+  .dark p,.dark h2 small{color:inherit}
+  .dark button{color:inherit}
+  .dark .go{background:var(--popk);color:var(--pop)}
+  </style>
+  <section id="sets" aria-label="Practice sets"></section>
+</main>
+
+<style>
+#view{max-width:760px;min-height:100%;margin:auto;padding:0 16px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;padding:8px 0}
+.top button{min-height:44px;padding:8px 14px 8px 8px;display:flex;align-items:center;gap:2px}
+.top h2{flex:1;font-size:22px;outline:0}
+.top span{font-weight:700;white-space:nowrap}
+.dots{display:flex;gap:3px;margin-bottom:10px}
+.dots i{flex:1;height:8px;border-radius:4px;background:var(--dot)}
+.dots .y{background:var(--ok)}.dots .n{background:var(--no)}
+
+.board{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:10px;margin-bottom:12px}
+.col{display:flex;flex-direction:column;gap:6px}
+.col button{flex:1 0 auto;width:100%;min-height:46px;text-align:start;display:flex;align-items:center;gap:8px;padding:5px 9px}
+.w{position:relative;font-size:16.5px}
+.w u{text-decoration:none;font-weight:500;opacity:.8;flex:none}
+.w.on{background:var(--btn);color:var(--btnk)}
+.w.on::after{content:"";position:absolute;inset-inline-start:100%;margin-inline-start:-1px;border:7px solid transparent;border-inline-start-color:var(--btn);border-inline-end:0}
+.w.y,.w.n{background:none;box-shadow:inset 0 0 0 2px currentColor}
+.w.y,.o.y b{color:var(--ok)}.w.n,.o.n b{color:var(--no)}
+.w svg{flex:none;width:16px;height:16px;margin-inline-start:auto}
+.o{font-weight:500;font-size:16px;line-height:1.22}
+.o b{flex:none;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);display:grid;place-items:center;font-size:15px}
+.o.y{background:var(--okbg)}.o.n{background:var(--nobg)}
+.o.y b,.o.n b{box-shadow:inset 0 0 0 2px currentColor}
+.shake{animation:shake .4s;box-shadow:inset 0 0 0 3px var(--no)}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+
+.sent{background:var(--card);border-radius:22px;padding:22px 18px;font-size:clamp(21px,5.6vw,27px);line-height:1.5;font-weight:500;min-height:9.2em;display:grid;align-content:center;margin-bottom:12px}
+.gap{display:inline-block;min-width:4.6em;border-bottom:3px solid currentColor;text-align:center;line-height:1.2;font-weight:700}
+.gap.y{color:var(--ok)}.gap.n{color:var(--no)}
+.bank{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:8px;margin-bottom:12px}
+.bank .y{background:var(--okbg);color:var(--ok);box-shadow:inset 0 0 0 3px currentColor}
+.bank .n{background:var(--nobg);color:var(--no);box-shadow:inset 0 0 0 3px currentColor}
+.bank .off{opacity:.5}
+
+.bar{position:sticky;bottom:0;margin:auto -16px 0;padding:12px 16px 14px;background:var(--bar);color:#fff;border-radius:20px 20px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;min-height:58px}
+.bar.y{background:#0b6b4b}.bar.n{background:#a81630}
+.bar p{flex:1 1 200px}
+@media(min-width:600px){.bar{margin:0 0 16px;bottom:12px;border-radius:20px;padding-block:16px}.sent{min-height:6.5em}}
+.bar span{display:block}
+.bar button{background:#fff;color:#2a0f36;flex:1 0 140px;max-width:320px;margin-inline-start:auto}
+
+.score{display:flex;align-items:center;gap:18px;margin:6px 0 14px}
+.big{font-size:clamp(84px,26vw,132px);line-height:.85}
+.score h2{font-size:28px;margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.row svg{width:38px;height:38px;overflow:visible}
+.row .pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+.acts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:0 0 28px}
+h3{font-size:23px;margin:0 0 10px}
+dl{margin:0 0 24px;background:var(--card);border-radius:22px;padding:4px 16px}
+dl div{padding:11px 0;display:grid;grid-template-columns:30px 1fr;gap:0 12px;align-items:start}
+dl div+div{border-top:2px solid var(--line)}
+dl svg{width:30px;height:30px;overflow:visible;grid-row:1/9}
+dt{font-weight:700;font-size:19px;line-height:1.3}
+dt small{font-weight:500;font-size:15px;color:var(--mut);margin-inline-start:4px}
+dd{margin:0;grid-column:2}
+dd.ex{color:var(--mut);margin-top:4px}
+dd.ex b{color:var(--ink)}
+</style>
+<main id="view" hidden></main>
+<p id="live" role="status" style="position:fixed;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+
+<script>
+{
+/* word, meaning exactly as on the class sheet, kind of word, sentences.
+   In a sentence _ is the gap; words after | could also fit there, so they are never offered with it. */
+const W=[
+['ferocity','The quality or state of being fierce, savage, or relentless','n',[
+ 'Michael scowled with so much _ that his face looked very strange.|shame,practice',
+ 'The lion attacked with _, and the other animals ran away.|practice',
+ 'The storm hit the town with such _ that it broke windows and pulled up trees.',
+ 'The two dogs fought with _ until their owners pulled them apart.|practice']],
+['linger','To continue to stay; delay leaving','v',[
+ 'Teresa stayed after the bell to talk to the teacher, so Victor decided to _ too.|join',
+ 'The shop is closing, so we can’t _ any longer. We have to leave now.|gather,practice,pretend,join',
+ 'After dinner, my grandparents like to _ at the table and talk instead of getting up right away.|gather,join',
+ 'Don’t _ at your friend’s house after the game. Come straight home!|practice,gather']],
+['unison','one voice','n',[
+ 'When Mr. Lucas asked what a noun is, the class answered in _, all at the same time.|response,shame,failure,practice',
+ 'On the count of three, all the children shouted “Surprise!” in _.|response,shame,practice',
+ 'The choir sang the first line in _, and forty singers sounded like one.|practice,response',
+ 'The fans clapped and sang in _, like one huge voice.|response,practice']],
+['sheepishly','In a shy or embarrassed way','r',[
+ 'Victor was embarrassed about the lesson, so he looked _ at Mr. Bueller when he came back for his book.|uncertainly',
+ 'Tom smiled _ when everyone noticed that his shirt was on backwards.|uncertainly',
+ '“I forgot my homework again,” Emma said _, looking down at her shoes.|uncertainly',
+ 'The dog looked at us _ after it ate the whole birthday cake.|uncertainly']],
+['scowl','a facial expression of dislike or displeasure, frown','n',[
+ 'Michael thought that an angry _ on his face made him look handsome.',
+ 'She didn’t say that she was angry, but the _ on her face told us everything.|shame,response',
+ 'The teacher gave the noisy boys a _, and they stopped talking right away.|response',
+ 'Take that _ off your face and smile for the photo!']],
+['catch her eye','attract someone\'s attention by making eye contact.','v',[
+ 'Victor kept looking at Teresa until he managed to _, and then she smiled at him.|impress',
+ 'I waved and waved at my teacher, but I couldn’t _ because she was looking at her phone.|impress',
+ 'The waitress is very busy. Try to _ so that she comes to our table.|impress',
+ 'My sister was on the stage, so I jumped up and down to _ and make her smile.|impress']],
+['vineyard','a field where grapes are grown','n',[
+ 'Many families in Fresno work in a _, because grapes grow very well there.',
+ 'The farmer planted long rows of grapes in his new _.',
+ 'The juice is made from purple fruit that grows in the _ next to the farm.',
+ 'On our trip up north, we walked through a _ and tasted sweet grapes.']],
+['blush','become red in the face (from embarrassment or shame)','v',[
+ 'When the girls giggled at his answer, Victor started to _, and his face turned as red as a rose.',
+ 'I always _ when I have to speak in front of the class. My cheeks turn bright red!',
+ 'If you say something nice about Ben, he will _ and hide his red face.',
+ 'My face gets hot and red when people look at me. I _ very easily.']],
+['response','a reply or answer; a reaction to something','n',[
+ 'Teresa said “Hi, Victor,” and his _ was “Yeah, that’s me.”',
+ 'I sent Noa a message an hour ago, but I still haven’t gotten a _.|bouquet,raise',
+ 'The teacher asked a question and waited for a _ from the class.',
+ 'What was your dad’s _ when you told him about your grade?']],
+['frowning','showing displeasure or anger','g',[
+ 'At lunch, Michael was _ at every girl who walked by, because he thought they liked it.',
+ 'The coach was _ at the scoreboard because our team was losing.|frightened,embarrassed,confused',
+ 'Mom wasn’t smiling. She was _ at the mess in my room.|frightened,embarrassed,confused',
+ 'Stop _ at me! It was only a joke.']],
+['practice','to do something repeatedly so it becomes the standard','v',[
+ 'Michael liked to _ his angry face at lunch, so he did it again and again.|repeat,raise',
+ 'If you want to play the piano well, you have to _ every day.|repeat',
+ 'Our team has to _ the same shot again and again before the big game.|repeat',
+ 'I _ my dance every evening, so on the day of the show it will be perfect.|repeat']],
+['rude','impolite','a',[
+ 'Victor didn’t want to be _ to Teresa, but his answer didn’t sound nice.|awful,awkward,shy',
+ 'It is _ to talk on the phone in the middle of a movie.|awful,awkward',
+ 'The waiter was _: he threw the menu on the table and didn’t even say hello.|awful,awkward,silent,shy',
+ 'Pushing in front of other people in line is very _.|awful,awkward']],
+['hurry','rush','v',[
+ 'Victor wanted to find Teresa before lunch ended, so he had to _.|linger',
+ 'We have to _, or we will miss the bus!',
+ 'There’s no need to _! The bus comes in an hour, so we can walk slowly.',
+ 'Please _ up! Everyone is waiting for you in the car.|raise,join']],
+['gather','to collect','v',[
+ 'When the bell rang, Teresa started to _ her books from the table.|borrow,raise',
+ 'Let’s _ some wood so we can make a campfire.|borrow',
+ 'The children walked on the beach to _ shells and put them in a bucket.|borrow',
+ 'Before you write your project, you need to _ information from books and websites.|borrow,repeat']],
+['impress','to make someone feel admiration and respect','v',[
+ 'Victor raised his hand in French class because he wanted to _ Teresa.|join',
+ 'Leo learned a difficult magic trick because he wanted to _ his friends and hear them say “Wow!”|join',
+ 'If you want to _ the judges, you have to dance really well.|join',
+ 'Getting 100 on the hardest test of the year will _ your teacher.']],
+['wondered','to think about something with curiosity','p',[
+ 'Victor said “Bonjour” very quietly and _ if Teresa had heard him.|mumbled',
+ 'I looked at the old key and _ what it could open.|mumbled',
+ 'When I was little, I often _ why the sky is blue.|mumbled',
+ 'Dan heard a strange noise at night and _ where it came from.|mumbled']],
+['raise','to lift up','v',[
+ 'Mr. Bueller asked who knew French, and Victor decided to _ his hand.',
+ 'If you have a question, don’t shout. Just _ your hand.',
+ 'Every morning, two students _ the flag to the top of the pole.',
+ 'To catch the ball, you have to _ your arms above your head.']],
+['silent','not speaking or making noise','a',[
+ 'When Victor didn’t know what to say in French, nobody made a sound and the room was _.|awkward',
+ 'Please be _ during the test. The other students need to think.',
+ 'The baby is asleep, so we have to be completely _.',
+ 'At night, the library is _. You can’t hear a thing.|awkward']],
+['pretend','make believe','v',[
+ 'Victor tried to _ that he could speak French, but he really didn’t know the language.|repeat',
+ 'My little brother likes to _ that he is a superhero who can fly.|repeat',
+ 'Let’s _ that the floor is lava and jump from chair to chair!|repeat',
+ 'I know you’re awake! Don’t _ to be asleep.|hurry']],
+['uncertainly','to doubt','r',[
+ 'Victor didn’t really know French, so he said the strange words slowly and _.|sheepishly',
+ '“I think the answer is… seven?” Emma said _.|sheepishly',
+ 'Adam wasn’t sure which door was the right one, so he walked _ toward the first one.|sheepishly',
+ 'The little girl stood on the diving board and looked _ at the water. Should she jump?|sheepishly']],
+['confused','unable to think clearly or to understand something','a',[
+ 'Mr. Bueller was _ by Victor’s strange words, because they weren’t real French.|frightened,embarrassed',
+ 'I read the instructions three times, but I’m still _. What do we have to do?|frightened,embarrassed',
+ 'The twins look exactly the same, so new teachers get _ and call them by the wrong names.|frightened,embarrassed,awkward,rude',
+ 'We held the map upside down, got _, and walked the wrong way.|frightened,embarrassed,awkward']],
+['bloomed','to open up and grow into something','p',[
+ 'Victor’s face turned so red that it looked as if roses _ on his cheeks.|blush',
+ 'The flowers in our garden _ in March, and the yard was full of color.|blush',
+ 'After the rain, the desert _ and was covered with red flowers.',
+ 'At first she was a weak singer, but with good lessons her talent _.']],
+['awful','terrible; very bad','a',[
+ 'For Victor, the French lesson was _. It was the worst part of his day.|awkward',
+ 'This milk smells _! I think it’s two weeks old.',
+ 'The weather was _ all week: cold, windy and rainy.',
+ 'The food at that restaurant was so _ that we couldn’t finish it.']],
+['probably','most likely','r',[
+ 'Victor thought, “Teresa _ thinks I’m a fool.”|actually',
+ 'The sky is full of dark clouds, so it will _ rain soon.|actually',
+ 'It’s almost ten o’clock at night, so the baby is _ asleep by now.|actually',
+ 'I’m not 100% sure, but I _ left my phone at school.|actually']],
+['mumbled','said in a low, unclear way','p',[
+ 'Victor _ some words so quietly that Mr. Bueller asked him to say them again.',
+ '“I’m sorry,” he _, but nobody could hear him clearly.',
+ 'She _ something with her mouth full of food, and I didn’t understand a word.',
+ 'My brother was half asleep when he _ an answer that nobody understood.']],
+['repeat','to say something again','v',[
+ 'Mr. Bueller didn’t understand Victor, so he asked him to _ his words.|practice,raise',
+ 'Sorry, I didn’t hear you. Can you _ the question, please?|raise,practice',
+ 'Listen to the new word and _ it out loud three times.|practice',
+ 'It’s a secret, so please don’t _ what I told you to anyone.']],
+['failure','lack of success','n',[
+ 'Victor’s plan to speak French in class was a _, because the teacher understood that he was pretending.|shame',
+ 'The play was a _: the actors forgot their lines and many people left early.|shame,practice',
+ 'Don’t be afraid of _. You can learn from your mistakes and try again.|shame,ferocity,practice',
+ 'The first experiment was a _, but the second one was a big success.|shame,practice']],
+['join','to get together or meet; to become included, connect','v',[
+ 'Victor felt so bad that he didn’t _ the class when they read the French words aloud.|impress,gather',
+ 'We’re going to get ice cream. Do you want to _ us?|impress',
+ 'I want to _ the school basketball team, because I love playing with other people.|impress,gather',
+ 'Come and _ our game! We need one more player.|borrow,practice,impress,raise']],
+['stared','to look at for a long time','p',[
+ 'Victor didn’t read with the class. He just _ at the board without saying a word.|wondered',
+ 'The cat sat by the window and _ at the birds for an hour.|wondered',
+ 'People on the street turned around and _ at the man in the chicken costume.|wondered',
+ 'I _ at the math problem for ten minutes, but I couldn’t solve it.|wondered']],
+['embarrassed','feeling ashamed and uncomfortable','a',[
+ 'Victor was so _ by his silly French that his face turned red.|frightened,confused',
+ 'I was so _ when I called my teacher “Mom” in front of the whole class!|frightened,confused,awkward,awful,rude',
+ 'Adam was _ when his pants ripped and everybody laughed.|frightened,confused,awkward,awful,silent',
+ 'My dad danced in front of all my friends, and I was really _ by it.|frightened,confused']],
+['shy','nervous and uncomfortable with other people','a',[
+ 'Around Teresa, Victor became a _ boy who didn’t know what to say.|frightened,confused,silent,rude,awkward',
+ 'Lily is a _ girl. She gets nervous when she has to talk to new people.|frightened,confused,silent,awkward',
+ 'My cousin isn’t angry with you. He is just a _ person who finds it hard to talk to strangers.|frightened,confused,silent,rude,awkward',
+ 'Even a _ student can make friends by talking to one new person every day.|frightened,confused,silent,rude,awkward']],
+['awkward','clumsy, uncomfortable','a',[
+ 'It was an _ moment when Victor came back for his book, and he didn’t know what to say.|awful,embarrassed',
+ 'There was an _ silence, because nobody knew what to talk about.|awful,embarrassed',
+ 'The baby giraffe is still _ on its long legs, so it often falls over.|shy,confused',
+ 'I met an old friend, but it was _, because we had nothing to say to each other.|awful,silent,rude,embarrassed']],
+['frightened','scared','a',[
+ 'When Teresa walked in, Victor was _ that Mr. Bueller would tell her the truth.|embarrassed,confused',
+ 'The little boy was _ of the big dog and hid behind his father.|shy,embarrassed',
+ 'During the storm, the _ puppy ran under the bed and didn’t want to come out.|confused,shy,embarrassed,silent',
+ 'I was so _ during the horror movie that I covered my eyes.|embarrassed,confused']],
+['borrow','to receive for temporary use','v',[
+ 'When Mr. Bueller was in college, he used to _ cars from his friends to take a girl out.|gather',
+ 'Can I _ your pencil? I’ll give it back after class.',
+ 'You can _ books from the library and return them after two weeks.|gather',
+ 'I forgot my umbrella, so I had to _ one from my neighbor.']],
+['shame','a feeling of being personally humiliated','n',[
+ 'Victor was full of _ because he had lied about knowing French, and he couldn’t look at Teresa.|failure,ferocity',
+ 'Dan felt deep _ after he lied to his best friend.|failure',
+ 'Her face was red with _ when everyone found out that she had cheated in the game.|failure,ferocity',
+ 'There is no _ in asking for help when you don’t understand something.|failure,hurry']],
+['bothering','annoying; effort, or worry','g',[
+ 'Teresa hoped that she wasn’t _ Victor when she asked him for help with French.',
+ 'Stop _ your sister! She’s trying to do her homework.',
+ 'The flies were _ us during the whole picnic.',
+ 'Something is _ Noa. She looks worried, but she won’t tell us why.']],
+['bouquet','a bunch of flowers','n',[
+ 'At the end, the writer says that the red on Victor’s face is like a _ of beautiful flowers.|vineyard',
+ 'For Grandma’s birthday, we brought her a big _ of pink roses.',
+ 'The bride walked in slowly, holding a _ of white flowers.',
+ 'After the show, a little girl gave the singer a _, and he put the flowers in a vase.']],
+['actually','in fact','r',[
+ 'Teresa thought that Victor could speak French, but he _ couldn’t.|probably',
+ 'Many people think a tomato is a vegetable, but it is _ a fruit.|probably',
+ 'I thought the movie would be boring, but it was _ really good!|probably',
+ 'She looks like a teenager, but she is _ thirty years old.|probably']]
+];
+
+const all=W.map((_,i)=>i), SETS=[[0,8],[8,16],[16,24],[24,31],[31,38]].map(([a,b])=>all.slice(a,b));
+const setOf=i=>SETS.findIndex(s=>s.includes(i)), num=x=>typeof x==='number';
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sentence=(w,s)=>{const [t,no='']=W[w][3][s].split('|');return{t:t.split('_'),no:no.split(',')}};
+
+/* progress: m/f = last result per word in Match / Sentences, n = sentences still to come, b = last score per set */
+const KEY='seventh-grade-words';
+let P={m:{},f:{},n:{},b:{}};
+try{P={...P,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+let S={v:'home'}, seen={};
+const stage=i=>(P.m[i]===1)+(P.f[i]===1);
+
+/* ---------- flowers ---------- */
+const spin=(n,s)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${i*360/n})">${s}</g>`).join('');
+const COL=['#e93473','#fff','#f2542d','#8648d6','#2b78d4'];
+const BLOOM=[
+ spin(5,'<circle cy="-10.5" r="11.5" fill="#f0508a"/>')+'<circle r="13" fill="#d81e5b"/><path d="M-7.4 2.4a7.6 7.6 0 1 1 7.6 5.8M-3.6 1.6a3.8 3.8 0 1 1 3.8 3" fill="none" stroke="#ffc2d6" stroke-width="2.4" stroke-linecap="round"/>',
+ spin(11,'<ellipse cy="-14" rx="4.7" ry="8.6" fill="#fff" stroke="#d9b3cb" stroke-width="1.100"/>')+'<circle r="7.6" fill="#f58a13"/><circle cx="-2" cy="-2.4" r="2.6" fill="#ffc56b"/>',
+ '<path d="M-17-9C-19 9-10 20 0 20S19 9 17-9L8.500 0 0-20-8.500 0Z" fill="#e2401b"/><path d="M0-20C10-6 9 10 0 20-9 10-10-6 0-20Z" fill="#ff7d50"/><path d="M-13-1C-13 7-9 13-5 15" fill="none" stroke="#ff9d78" stroke-width="2.4" stroke-linecap="round"/>',
+ spin(5,'<circle cy="-11" r="10" fill="#8f55dd"/><path d="M0-6v-8" stroke="#5b2a9f" stroke-width="2.4" stroke-linecap="round"/>')+'<circle r="5.600" fill="#ffd23f"/><circle cy="1" r="2.400" fill="#e08a00"/>',
+ spin(9,'<path d="M0 0-6.600-17l3.800 2L0-21.500 2.800-15l3.800-2Z" fill="#3a8ae6"/>')+spin(6,'<path d="M0 0-3-10.500 0-9 3-10.500Z" fill="#1c4fa3"/>')+'<circle r="4" fill="#12336f"/>'];
+const flower=(k,st)=>st===2?BLOOM[k]:st===1
+ ?`<path d="M-15 3C-12-6-5-3 0-3S12-6 15 3C9 15-9 15-15 3Z" fill="var(--leaf2)"/><g transform="translate(0 -3) scale(.64)">${BLOOM[k]}</g>`
+ :`<g transform="scale(1.2)"><path d="M0-16C10-8 9 7 0 10-9 7-10-8 0-16Z" fill="${COL[k]}" stroke="${k===1?'#d9b3cb':'none'}"/><path d="M-9 0C-9 9-5 13 0 13S9 9 9 0C6 4 3 5 0 1-3 5-6 4-9 0Z" fill="var(--leaf2)"/></g>`;
+const icon=(k,st=2,cls='',d=0)=>`<svg viewBox="-24 -24 48 48" aria-hidden="true"><g class="${cls}" style="animation-delay:${d}s">${flower(k,st)}</g></svg>`;
+const YES='<svg viewBox="0 0 16 16" aria-label="correct"><path d="M2 9l4 4 8-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const NO='<svg viewBox="0 0 16 16" aria-label="missed"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+
+function bouquet(){
+ const leaf=(x,y,r,s,c)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 6C15-6 15-26 0-42-15-26-15-6 0 6Z" fill="${c}"/>`;
+ const ring=Array.from({length:22},(_,i)=>{const t=i/22*2*Math.PI;return Math.sin(t)>.72?'':leaf((200+156*Math.cos(t)).toFixed(1),(164+126*Math.sin(t)).toFixed(1),(t*180/Math.PI+90).toFixed(1),.95+.2*(i%3)/2,i%2?'var(--leaf)':'var(--leaf3)')}).join('');
+ const cone='M44 214C96 306 156 346 182 384L156 432 200 421 244 432 218 384C244 346 304 306 356 214Z';
+ const spots=all.map(i=>{const r=Math.sqrt((i+.55)/38),t=i*2.39996+.5;return{w:i*11%38,x:200+158*r*Math.cos(t),y:160+128*r*Math.sin(t)}}).sort((a,b)=>a.y-b.y);
+ $('#bq').innerHTML=
+ `<g transform="translate(13 11)" fill="var(--shade)"><ellipse cx="200" cy="164" rx="180" ry="150"/><path d="${cone}"/></g>
+ <path d="${cone}" fill="#fff"/><path d="M356 214C304 306 244 346 218 384L244 432 200 421V300Z" fill="#f3d9e6"/>
+ ${ring}<ellipse cx="200" cy="164" rx="164" ry="134" fill="var(--leaf)"/><ellipse cx="186" cy="146" rx="132" ry="102" fill="var(--leaf3)"/>
+ <path d="M92 276C150 316 178 350 184 384H216C222 350 250 316 308 276 262 306 226 296 200 312 174 296 138 306 92 276Z" fill="#fff"/><path d="M308 276C262 306 226 296 200 312V384H216C222 350 250 316 308 276Z" fill="#fbeaf2"/>
+ ${spots.map(({w,x,y})=>{const st=stage(w),up=seen[w]!==undefined&&st>seen[w];seen[w]=st;return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(1.12)"><g class="${up?'pop':''}" style="animation-delay:${.25+w%8*.09}s">${flower(setOf(w),st)}</g></g>`}).join('')}
+ <path d="M196 386 174 428l13-4 7 9 12-45Z" fill="#a8123f"/><path d="M204 386 230 426l-14-3-6 9-11-44Z" fill="#c4184f"/>
+ <path d="M200 384C178 356 146 360 148 384S178 410 200 384Z" fill="#e93473"/><path d="M200 384C222 356 254 360 252 384S222 410 200 384Z" fill="#d81e5b"/><rect x="188" y="373" width="24" height="22" rx="7" fill="#ff7aa5"/>`;
+}
+
+/* ---------- start a round ---------- */
+const name=s=>num(s)?'Set '+(s+1):s==='all'?'All 38 words':'Missed words';
+const PART={m:'Match',f:'Sentences'};
+const missed=k=>all.filter(i=>P[k][i]===0);
+function run(set,part,ids){
+ ids=shuffle(ids||(set==='all'?all:set==='miss'?missed(part):SETS[set]));
+ S={v:part,set,ids,res:{},log:[],sent:{}};
+ if(part==='m'){
+  const k=Math.ceil(ids.length/8);S.rounds=[];S.r=0;
+  for(let i=0,p=0;i<k;i++){const n=Math.ceil((ids.length-p)/(k-i));S.rounds.push(ids.slice(p,p+n));p+=n}
+  deal();
+ }else{S.i=0;S.bank=num(set)?shuffle(ids):null;ask()}
+ show(true);
+}
+function deal(){
+ const ws=S.rounds[S.r], extra=ws.length<5?shuffle(all.filter(i=>!ws.includes(i))).slice(0,5-ws.length):[];
+ S.opts=shuffle([...ws,...extra]);S.cur=ws[0];S.last=null;
+}
+function draw(w){ /* a different sentence every time */
+ const q=P.n[w]&&P.n[w].length?P.n[w]:shuffle([0,1,2,3]), s=q.shift();
+ if(q.length)P.n[w]=q;else{const z=shuffle([0,1,2,3]);if(z[0]===s)z.push(z.shift());P.n[w]=z}
+ save();return s;
+}
+function mixedBank(w,s){
+ const no=sentence(w,s).no, can=shuffle(all.filter(i=>i!==w&&!no.includes(W[i][0])));
+ const same=can.filter(i=>W[i][2]===W[w][2]).slice(0,4), rest=can.filter(i=>!same.includes(i)).slice(0,7-same.length);
+ return shuffle([w,...same,...rest]);
+}
+function ask(){const w=S.ids[S.i];S.pick=null;S.sent[w]=draw(w);if(!num(S.set))S.bank=mixedBank(w,S.sent[w])}
+function mark(w,ok){S.res[w]=ok;S.log.push(ok);P[S.v][w]=ok;save()}
+function finish(){
+ const n=S.log.length,good=S.log.filter(x=>x).length;
+ S={v:'done',set:S.set,part:S.v,ids:S.ids,res:S.res,sent:S.sent,good,n,score:Math.round(100*good/n)};
+ if(S.set!=='miss'){P.b[S.set+S.part]=S.score;save()}
+}
+
+/* ---------- screens ---------- */
+const btn=(a,t,c='',x='')=>`<button id="${S.v==='home'?'h':'v'}-${a.replace(/:/g,'-')}" data-a="${a}" class="${c}" ${x}>${t}</button>`;
+const top_=(t,r='',back='Exit')=>`<div class="top">${btn('home','<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'+back)}<h2 tabindex="-1" id="t">${t}</h2><span>${r}</span></div>`;
+const dots=()=>`<div class="dots" aria-hidden="true">${S.ids.map((_,i)=>`<i class="${S.log[i]===1?'y':S.log[i]===0?'n':''}"></i>`).join('')}</div>`;
+const bar=(c,t,b='')=>`<div class="bar ${c}"><p>${t}</p>${b}</div>`;
+
+const SCREEN={
+m(){
+ const ws=S.rounds[S.r],L=S.last,end=S.cur===null,many=S.rounds.length>1;
+ const words=ws.map((w,i)=>{const r=S.res[w];return btn('w:'+w,`<u>${i+1}</u>${W[w][0]}${r===1?YES:r===0?NO:''}`,'w '+(r===1?'y':r===0?'n':w===S.cur?'on':''),r===undefined?`aria-pressed="${w===S.cur}"`:'disabled')}).join('');
+ const means=S.opts.map(o=>{const r=ws.includes(o)?S.res[o]:undefined,no=L&&!L.ok&&L.o===o&&r===undefined;return btn('o:'+o,`<b>${r===undefined?'':ws.indexOf(o)+1}</b>${W[o][1]}`,'o '+(r===1?'y':r===0?'n':no?'shake':''),r===undefined?'':'disabled')}).join('');
+ const say=(L?L.ok?'<b>Correct!</b>':`Not quite. <b>${W[L.w][0]}</b> means: ${W[L.w][1]}`:'')+(end?'':`<span>Tap the meaning of <b>${W[S.cur][0]}</b>.</span>`);
+ return top_(`${name(S.set)}: Match`,`${S.log.length} of ${S.ids.length}`)+dots()+`<div class="board"><div class="col">${words}</div><div class="col">${means}</div></div>`
+  +bar(L?L.ok?'y':'n':'',say,end?btn('next',S.r<S.rounds.length-1?`Next round (${S.r+2} of ${S.rounds.length})`:'See my score'):'');
+},
+f(){
+ const w=S.ids[S.i],{t}=sentence(w,S.sent[w]),p=S.pick,done=p!==null,ok=p===w;
+ return top_(`${name(S.set)}: Sentences`,`${S.i+1} of ${S.ids.length}`)+dots()
+  +`<div class="sent"><p>${t[0]}<span class="gap ${done?'y':''}">${done?W[w][0]:'<span aria-label="missing word">&nbsp;</span>'}</span>${t[1]}</p></div>
+  <div class="bank">${S.bank.map(b=>btn('c:'+b,W[b][0],done?b===w?'y':b===p?'n':'off':'',done?'disabled':'')).join('')}</div>`
+  +bar(done?ok?'y':'n':'',done?`${ok?'<b>Correct!</b>':'Not quite.'} <b>${W[w][0]}</b> means: ${W[w][1]}`:'Which word is missing?',done?btn('next',S.i<S.ids.length-1?'Next sentence':'See my score'):'');
+},
+done(){
+ const bad=S.ids.filter(i=>!S.res[i]),k=S.score,nx=num(S.set)?S.set<4?S.set+1:'all':null;
+ const again=S.set==='miss'?'':btn('again','Play again','alt');
+ const next=S.part==='m'&&S.set!=='miss'?btn(`go:${S.set}:f`,'Go to Sentences',bad.length?'alt':'go'):S.part==='f'&&nx!==null?btn(`go:${nx}:m`,'Go to '+name(nx),bad.length?'alt':'go'):'';
+ return top_(`${name(S.set)}: ${PART[S.part]}`,'','All sets')
+  +`<div class="score"><div class="big">${k}</div><div><h2>${k===100?'All correct!':k>=85?'Excellent!':k>=65?'Good work!':'Keep practicing!'}</h2><p>out of 100<br>${S.good} of ${S.n} ${S.n===1?'word':'words'} correct</p></div></div>
+  <div class="row">${S.ids.map((i,j)=>icon(setOf(i),S.res[i]?2:0,'pop',Math.min(j*.06,1.6))).join('')}</div>
+  <div class="acts">${bad.length?btn('retry',bad.length===1?'Practice the word I missed':`Practice the ${bad.length} words I missed`,'go'):''}${next}${again}${btn('home2','Back to all sets','alt')}</div>`
+  +(bad.length?`<h3>${bad.length===1?'The word you missed':'The words you missed'}</h3><dl>${bad.map(i=>{const x=S.part==='f'?sentence(i,S.sent[i]).t:null;return`<div>${icon(setOf(i),0)}<dt>${W[i][0]}</dt><dd>${W[i][1]}</dd>${x?`<dd class="ex">${x[0]}<b>${W[i][0]}</b>${x[1]}</dd>`:''}</div>`}).join('')}</dl>`:'');
+},
+list(){
+ return top_('All the words','','Back')+SETS.map((s,k)=>`<h3>Set ${k+1}</h3><dl>${s.map(i=>`<div>${icon(k,stage(i))}<dt>${W[i][0]} <small>${i+1}</small></dt><dd>${W[i][1]}</dd></div>`).join('')}</dl>`).join('');
+}};
+
+function home(){
+ const n=all.filter(i=>stage(i)===2).length, half=all.filter(i=>stage(i)===1).length;
+ $('#count').textContent=n===38?'All 38 flowers are in bloom!':`${n} of 38 flowers in bloom`;
+ $('#bq').setAttribute('aria-label',`A bouquet with one flower for each word: ${n} in bloom, ${half} half open, ${38-n-half} still closed`);
+ bouquet();
+ const part=(s,k,main)=>{const b=P.b[s+k];return btn(`go:${s}:${k}`,`${PART[k]}<small>${b===undefined?'Not done yet':'Last score: '+b}</small>`,main?'go':'alt')};
+ const pair=s=>{const m=P.b[s+'m']===undefined,f=P.b[s+'f']===undefined;return part(s,'m',m)+part(s,'f',!m&&f)};
+ const a=missed('m'),b=missed('f'),u=all.filter(i=>a.includes(i)||b.includes(i)),q=x=>x.length+(x.length===1?' word':' words');
+ $('#sets').innerHTML=(u.length?`<article class="set">${icon(0,1)}<h2>Words to review</h2><p>${u.map(i=>W[i][0]).join(', ')}</p><div class="two">${a.length?btn('go:miss:m',`Match<small>${q(a)}</small>`,'go'):''}${b.length?btn('go:miss:f',`Sentences<small>${q(b)}</small>`,'go'):''}</div></article>`:'')
+ +SETS.map((s,k)=>`<article class="set">${icon(k)}<h2>Set ${k+1} <small>words ${s[0]+1}–${s[s.length-1]+1}</small></h2><p>${s.map(i=>W[i][0]).join(', ')}</p><div class="two">${pair(k)}</div></article>`).join('')
+ +`<article class="set dark">${icon(1)}<h2>All 38 words</h2><p>Every word from the sheet, in mixed order. Good for a final check.</p><div class="two">${pair('all')}</div></article>`;
+}
+function show(fresh){
+ const f=document.activeElement&&document.activeElement.id, h=S.v==='home';
+ $('#home').hidden=!h;$('#view').hidden=h;
+ if(h)home();else $('#view').innerHTML=SCREEN[S.v]();
+ const say=!h&&$('.bar p');$('#live').textContent=say?say.textContent:'';
+ if(fresh){scrollTo(0,0);const t=!h&&$('#t');if(t)t.focus({preventScroll:true})}
+ else{const e=f&&document.getElementById(f);if(e&&!e.disabled)e.focus({preventScroll:true});else{const n=$('#v-next');if(n)n.focus({preventScroll:true})}}
+}
+
+/* ---------- taps ---------- */
+const ACT={
+ home(){S={v:'home'};show(true)}, home2(){ACT.home()}, list(){S={v:'list'};show(true)},
+ go(s,k){run(/^\d$/.test(s)?+s:s,k)},
+ again(){run(S.set,S.part)}, retry(){run('miss',S.part,S.ids.filter(i=>!S.res[i]))},
+ w(x){S.cur=+x;S.last=null;show()},
+ o(x){
+  const w=S.cur,o=+x,ws=S.rounds[S.r];if(w===null)return;
+  mark(w,o===w?1:0);S.last={w,o,ok:o===w};
+  const k=ws.indexOf(w),n=[...ws.slice(k+1),...ws.slice(0,k)].find(i=>S.res[i]===undefined);
+  S.cur=n===undefined?null:n;show();
+ },
+ c(x){if(S.pick!==null)return;S.pick=+x;const w=S.ids[S.i];mark(w,S.pick===w?1:0);show()},
+ next(){
+  if(S.v==='m'){if(S.r<S.rounds.length-1){S.r++;deal()}else finish()}
+  else if(S.i<S.ids.length-1){S.i++;ask()}else finish();
+  show(true);
+ }};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const [k,x,y]=b.dataset.a.split(':');ACT[k](x,y)});
+
+/* keep the round if the page is updated while someone is playing */
+const hot=window.claude&&window.claude.hot;
+const boot=d=>{if(d&&d.S&&d.S.v){S=d.S;if(d.P)P=d.P}show(true)};
+if(hot&&hot.snapshot)hot.snapshot(()=>({S,P}));
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+}
+</script>
+</body>
+</html>
